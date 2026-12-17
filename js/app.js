@@ -6,7 +6,7 @@ import { buildICS, deadlineEvents } from './ics.js';
 import { validateReceipt } from './validate.js';
 import { LETTER_TYPES, buildLetter, suggestLetters } from './letters.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 
 const view = document.getElementById('view');
 const titleEl = document.getElementById('title');

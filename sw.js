@@ -1,6 +1,6 @@
 // Service Worker: macht die App offline nutzbar.
 // Bei jeder neuen Version VERSION erhöhen, dann lädt das iPhone die neuen Dateien.
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.1';
 const SHELL = `shell-${VERSION}`;
 const VENDOR = 'vendor-v1';
 const SHELL_FILES = [

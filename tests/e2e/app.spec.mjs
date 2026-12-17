@@ -172,6 +172,7 @@ test('Kalenderdatei enthält Fristen mit Erinnerungen', async ({ page }) => {
   expect(ics).toContain('DTSTART;VALUE=DATE:20261226');
   expect(ics).toContain('SUMMARY:Widerruf endet: Waschmaschine');
   expect(ics).toContain('TRIGGER:-P29DT15H');
+  expect(ics.replace(/\r\n /g, '')).toContain('Produkt: Waschmaschine\\nHändler: MediaMarkt\\nGekauft am: 10.12.2026');
 });
 
 test('Musterbrief: Mängelanzeige als PDF und Text', async ({ page, context }) => {

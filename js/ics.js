@@ -67,13 +67,27 @@ export function buildICS(events, { alarms = [30, 7], now = new Date() } = {}) {
   return lines.map(fold).join('\r\n') + '\r\n';
 }
 
-/** Kalender-Einträge für die Fristen eines Belegs */
+/** Kalender-Einträge für die Fristen eines Belegs, übersichtlich mit einer Angabe pro Zeile */
 export function deadlineEvents(receipt, deadlines) {
   const what = receipt.product || 'Beleg';
-  return deadlines.map(d => ({
-    uid: `${receipt.id}-${d.type}`,
-    end: d.end,
-    title: `${d.label} endet: ${what}`,
-    description: `${d.label} für "${what}"${receipt.merchant ? ` (${receipt.merchant})` : ''} endet am ${formatDE(d.end)}.\nGrundlage: ${d.basis}\nAus dem Garantie-Tresor. Keine Rechtsberatung.`,
-  }));
+  const euro = c => (Number.isFinite(c) && c > 0 ? `${Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${String(c % 100).padStart(2, '0')} €` : '');
+  return deadlines.map(d => {
+    const facts = [
+      ['Produkt', what],
+      ['Händler', receipt.merchant],
+      ['Gekauft am', formatDE(receipt.purchaseDate)],
+      ['Preis', euro(receipt.price)],
+      ['Seriennummer', receipt.serialNumber],
+    ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+    const description = [
+      `${d.label} endet am ${formatDE(d.end)}`,
+      '',
+      ...facts,
+      '',
+      `Grundlage: ${d.basis}`,
+      '',
+      'Aus dem Garantie-Tresor. Keine Rechtsberatung.',
+    ].join('\n');
+    return { uid: `${receipt.id}-${d.type}`, end: d.end, title: `${d.label} endet: ${what}`, description };
+  });
 }

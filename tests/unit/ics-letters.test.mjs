@@ -73,3 +73,16 @@ test('validateReceipt', () => {
   assert.ok(validateReceipt({ ...ok, channel: 'online', deliveryDate: '2026-11-01' }, '2026-12-17').deliveryDate);
   assert.deepEqual(validateReceipt({ ...ok, channel: 'online', deliveryDate: '2026-12-20' }, '2026-12-17'), {});
 });
+
+test('Kalender-Notiz ist gegliedert: eine Angabe pro Zeile, Absätze', () => {
+  const [ev] = deadlineEvents({ id: 'x', product: 'Airfryer', merchant: 'MediaMarkt', purchaseDate: '2026-11-14', price: 27899, serialNumber: 'S1' }, computeDeadlines({ purchaseDate: '2026-11-14' }));
+  const lines = ev.description.split('\n');
+  assert.deepEqual(lines.slice(0, 7), ['Gewährleistung endet am 14.11.2028', '', 'Produkt: Airfryer', 'Händler: MediaMarkt', 'Gekauft am: 14.11.2026', 'Preis: 278,99 €', 'Seriennummer: S1']);
+  assert.equal(lines[7], '');
+  assert.match(lines[8], /^Grundlage: /);
+  const [ev2] = deadlineEvents({ id: 'y', purchaseDate: '2026-11-14' }, computeDeadlines({ purchaseDate: '2026-11-14' }));
+  assert.ok(!ev2.description.includes('Händler'));
+  assert.ok(ev2.description.includes('Produkt: Beleg'));
+  const ics = buildICS([ev]);
+  assert.ok(ics.replace(/\r\n /g, '').includes('Produkt: Airfryer\\nHändler: MediaMarkt'));
+});
