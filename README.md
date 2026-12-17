@@ -16,7 +16,9 @@ Belege fotografieren, Garantie- und Rückgabefristen im Blick behalten und im Ga
 
 ## Auf dem iPhone nutzen
 
-1. Die Web-Adresse der App in **Safari** öffnen.
+Adresse: **https://max-tech-maker.github.io/Garantie-tresor/** (großes G beachten)
+
+1. Die Adresse in **Safari** öffnen.
 2. Auf **Teilen** tippen, dann **„Zum Home-Bildschirm“**.
 3. Die App wie jede andere App vom Home-Bildschirm starten.
 
@@ -45,6 +47,7 @@ npm install
 npm start               # http://localhost:8080
 npm run test:unit       # Logik-Tests (Node)
 npm run test:e2e        # Klick-Tests im simulierten iPhone (Playwright, Chrome)
+BASE_URL=https://max-tech-maker.github.io/Garantie-tresor/ npm run test:e2e   # gegen die veröffentlichte App
 ```
 
 Bei einer neuen Version die Konstante `VERSION` in `sw.js` und `APP_VERSION` in `js/app.js` erhöhen.

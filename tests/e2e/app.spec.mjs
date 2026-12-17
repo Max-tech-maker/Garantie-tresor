@@ -23,7 +23,7 @@ test.afterEach(async ({ page }) => {
 });
 
 async function addManual(page, { product, merchant = '', date = '2026-12-01', price = '', online = false, delivery = '', warranty = '', returnDays = '' }) {
-  await page.goto('/#neu');
+  await page.goto('./#neu');
   await page.getByRole('button', { name: 'Ohne Beleg von Hand eintragen' }).click();
   await page.locator('#f-product').fill(product);
   if (merchant) await page.locator('#f-merchant').fill(merchant);
@@ -40,7 +40,7 @@ async function addManual(page, { product, merchant = '', date = '2026-12-01', pr
 }
 
 test('Startseite zeigt Einstieg, wenn der Tresor leer ist', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByText('Nie wieder einen Garantiefall verlieren.')).toBeVisible();
   await expect(page.getByRole('link', { name: /Ersten Beleg erfassen/ })).toBeVisible();
   await expect(page.locator('#backBtn')).toBeHidden();
@@ -49,7 +49,7 @@ test('Startseite zeigt Einstieg, wenn der Tresor leer ist', async ({ page }) => 
 });
 
 test('Foto vom Kassenbon: Texterkennung füllt Händler, Datum und Betrag', async ({ page }) => {
-  await page.goto('/#neu');
+  await page.goto('./#neu');
   await page.locator('#fileInput').setInputFiles(path.join(fixtures, 'bon.jpg'));
   await expect(page.locator('#rform')).toBeVisible({ timeout: 150000 });
   await expect(page.locator('#f-merchant')).toHaveValue('MediaMarkt');
@@ -76,7 +76,7 @@ test('Foto vom Kassenbon: Texterkennung füllt Händler, Datum und Betrag', asyn
 });
 
 test('PDF-Rechnung: Text wird gelesen, Online-Kauf mit Widerrufsfrist', async ({ page }) => {
-  await page.goto('/#neu');
+  await page.goto('./#neu');
   await page.locator('#fileInput').setInputFiles(path.join(fixtures, 'rechnung.pdf'));
   await expect(page.locator('#rform')).toBeVisible({ timeout: 60000 });
   await expect(page.locator('#f-purchaseDate')).toHaveValue('2026-12-03');
@@ -96,7 +96,7 @@ test('PDF-Rechnung: Text wird gelesen, Online-Kauf mit Widerrufsfrist', async ({
 });
 
 test('Eingaben werden geprüft und verständlich gemeldet', async ({ page }) => {
-  await page.goto('/#neu');
+  await page.goto('./#neu');
   await page.getByRole('button', { name: 'Ohne Beleg von Hand eintragen' }).click();
   await expect(page.locator('#f-deliveryDate')).toBeHidden();
   await page.locator('#f-purchaseDate').fill('2027-01-05');
@@ -123,7 +123,7 @@ test('Suche, Filter und Sortierung im Tresor', async ({ page }) => {
   await addManual(page, { product: 'Fernseher LG OLED', merchant: 'Saturn', date: '2025-06-01', price: '1.299,00', warranty: '60' });
   await addManual(page, { product: 'Akkuschrauber', merchant: 'OBI', date: '2026-12-15', price: '89,00' });
   await addManual(page, { product: 'Alter Mixer', merchant: 'Kaufhaus', date: '2019-01-01', price: '20' });
-  await page.goto('/#tresor');
+  await page.goto('./#tresor');
   await expect(page.locator('.item')).toHaveCount(3);
   await expect(page.locator('.item').first()).toContainText('Akkuschrauber');
   await page.locator('#q').fill('saturn');
@@ -207,12 +207,12 @@ test('Musterbrief: Mängelanzeige als PDF und Text', async ({ page, context }) =
   expect(clip).toContain('Mängelanzeige: Staubsauger Dyson V15');
   // Absender wurde gespeichert und ist beim nächsten Brief da
   await page.waitForTimeout(500);
-  await page.goto('/#einstellungen');
+  await page.goto('./#einstellungen');
   await expect(page.locator('#p-name')).toHaveValue('Max Muster');
 });
 
 test('Sicherung: exportieren, alles löschen, wiederherstellen', async ({ page }) => {
-  await page.goto('/#neu');
+  await page.goto('./#neu');
   await page.locator('#fileInput').setInputFiles(path.join(fixtures, 'bon.jpg'));
   await page.getByRole('button', { name: 'Überspringen und von Hand eintragen' }).click();
   await expect(page.locator('#rform')).toBeVisible();
@@ -222,7 +222,7 @@ test('Sicherung: exportieren, alles löschen, wiederherstellen', async ({ page }
   await expect(page.locator('#mainPhoto')).toBeVisible();
   await addManual(page, { product: 'Zweites Gerät', date: '2026-10-10' });
 
-  await page.goto('/#einstellungen');
+  await page.goto('./#einstellungen');
   await expect(page.getByText(/2 Belege, 1 Dokument/)).toBeVisible();
   const dl = page.waitForEvent('download');
   await page.getByRole('button', { name: /Sicherung erstellen/ }).click();
@@ -237,11 +237,11 @@ test('Sicherung: exportieren, alles löschen, wiederherstellen', async ({ page }
   await expect(page).toHaveURL(/#home/);
   await expect(page.getByText('Nie wieder einen Garantiefall verlieren.')).toBeVisible();
 
-  await page.goto('/#einstellungen');
+  await page.goto('./#einstellungen');
   await page.locator('#importInput').setInputFiles({ name: 'sicherung.json', mimeType: 'application/json', buffer: await readFile(backupPath) });
   await page.getByRole('button', { name: 'Wiederherstellen', exact: true }).click();
   await expect(page.getByText('2 Belege wiederhergestellt')).toBeVisible();
-  await page.goto('/#tresor');
+  await page.goto('./#tresor');
   await expect(page.locator('.item')).toHaveCount(2);
   await page.locator('.item', { hasText: 'Airfryer' }).click();
   await expect(page.locator('#mainPhoto')).toBeVisible();
@@ -249,7 +249,7 @@ test('Sicherung: exportieren, alles löschen, wiederherstellen', async ({ page }
   expect(ok).toBe(true);
 
   // Kaputte Datei wird freundlich abgelehnt
-  await page.goto('/#einstellungen');
+  await page.goto('./#einstellungen');
   await page.locator('#importInput').setInputFiles({ name: 'kaputt.json', mimeType: 'application/json', buffer: Buffer.from('{nicht json') });
   await expect(page.getByText('Die Datei ist keine gültige Sicherung.')).toBeVisible();
 });
@@ -280,21 +280,21 @@ test('Eingaben werden nie als HTML ausgeführt', async ({ page }) => {
   const evil = '<img src=x onerror="window.__hacked=1">';
   await addManual(page, { product: evil, merchant: '<b>Fett</b>' });
   await expect(page.locator('h1')).toHaveText(evil);
-  await page.goto('/#tresor');
+  await page.goto('./#tresor');
   await expect(page.locator('.item')).toContainText(evil);
-  await page.goto('/#home');
+  await page.goto('./#home');
   expect(await page.evaluate(() => window.__hacked)).toBeUndefined();
 });
 
 test('Unbekannte Adresse und gelöschter Beleg führen nicht ins Leere', async ({ page }) => {
-  await page.goto('/#beleg/gibt-es-nicht');
+  await page.goto('./#beleg/gibt-es-nicht');
   await expect(page.getByText('Beleg nicht gefunden')).toBeVisible();
-  await page.goto('/#quatsch');
+  await page.goto('./#quatsch');
   await expect(page.locator('.hero')).toBeVisible();
 });
 
 test('App funktioniert offline, nachdem sie einmal geladen wurde', async ({ page, context }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.reload();
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
@@ -302,7 +302,7 @@ test('App funktioniert offline, nachdem sie einmal geladen wurde', async ({ page
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('h1')).toHaveText('Offline-Test');
-  await page.goto('/#tresor');
+  await page.goto('./#tresor');
   await expect(page.locator('.item')).toHaveCount(1);
   await context.setOffline(false);
 });
