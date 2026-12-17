@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garantie-Tresor</title>
+<meta name="description" content="Belege fotografieren, Garantie- und Rückgabefristen im Blick behalten und im Garantiefall einen fertigen Brief bekommen. Alle Daten bleiben auf deinem Gerät.">
+<meta name="theme-color" content="#1d3fbf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tresor">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="back" id="backBtn" type="button" aria-label="Zurück" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <h1 id="title">Garantie-Tresor</h1>
+  </header>
+  <main id="view" tabindex="-1">
+    <p class="loading">Wird geladen …</p>
+  </main>
+  <nav class="tabs" aria-label="Hauptmenü">
+    <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Übersicht</span></a>
+    <a href="#tresor" data-tab="tresor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M15.5 12H17M12 15.5V17M8.5 12H7"/></svg><span>Tresor</span></a>
+    <a href="#neu" data-tab="neu" class="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Beleg</span></a>
+    <a href="#einstellungen" data-tab="einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span>Profil</span></a>
+  </nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog">
+  <form method="dialog">
+    <h2 id="dialogTitle"></h2>
+    <p id="dialogText"></p>
+    <div class="row end">
+      <button value="cancel" class="btn ghost" id="dialogCancel">Abbrechen</button>
+      <button value="ok" class="btn danger" id="dialogOk">OK</button>
+    </div>
+  </form>
+</dialog>
+<noscript><p style="padding:20px">Bitte JavaScript aktivieren, um den Garantie-Tresor zu nutzen.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
